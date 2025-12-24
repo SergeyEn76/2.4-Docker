@@ -1,0 +1,133 @@
+Задание 1 - Docker CLI
+
+1. Загрузите образ busybox последней версии:
+
+PS C:\Users\enyuhin> docker pull busybox
+Using default tag: latest
+latest: Pulling from library/busybox
+e59838ecfec5: Pull complete
+0f4360cf3c3e: Download complete
+Digest: sha256:d80cd694d3e9467884fcb94b8ca1e20437d8a501096cdf367a5a1918a34fc2fd
+Status: Downloaded newer image for busybox:latest
+docker.io/library/busybox:latest
+
+
+
+
+2. Запустите новый контейнер busybox с командой ping сайта netology.ru, и количеством пингов 7, поименуйте контейнер pinger:
+
+PS C:\Users\enyuhin> docker run --name pinger busybox ping -c 7 netology.ru
+PING netology.ru (51.250.51.8): 56 data bytes
+64 bytes from 51.250.51.8: seq=0 ttl=63 time=55.156 ms
+64 bytes from 51.250.51.8: seq=1 ttl=63 time=55.265 ms
+64 bytes from 51.250.51.8: seq=2 ttl=63 time=56.291 ms
+64 bytes from 51.250.51.8: seq=3 ttl=63 time=55.988 ms
+64 bytes from 51.250.51.8: seq=4 ttl=63 time=56.397 ms
+64 bytes from 51.250.51.8: seq=5 ttl=63 time=56.154 ms
+64 bytes from 51.250.51.8: seq=6 ttl=63 time=55.999 ms
+
+--- netology.ru ping statistics ---
+7 packets transmitted, 7 packets received, 0% packet loss
+round-trip min/avg/max = 55.156/55.892/56.397 ms
+
+
+
+
+3. Выведите на список всех контейнеров - запущенных и остановленных:
+
+PS C:\Users\enyuhin> docker ps -a
+CONTAINER ID   IMAGE     COMMAND                  CREATED              STATUS                          PORTS     NAMES
+d6d999807cb2   busybox   "ping -c 7 netology.…"   About a minute ago   Exited (0) About a minute ago             pinger
+
+
+
+
+4. Выведите на экран логи контейнера с именем pinger:
+
+PS C:\Users\enyuhin> docker logs -f -t pinger
+2025-12-24T17:49:52.601685489Z PING netology.ru (51.250.51.8): 56 data bytes
+2025-12-24T17:49:52.601750098Z 64 bytes from 51.250.51.8: seq=0 ttl=63 time=55.156 ms
+2025-12-24T17:49:53.602184052Z 64 bytes from 51.250.51.8: seq=1 ttl=63 time=55.265 ms
+2025-12-24T17:49:54.603964996Z 64 bytes from 51.250.51.8: seq=2 ttl=63 time=56.291 ms
+2025-12-24T17:49:55.604015444Z 64 bytes from 51.250.51.8: seq=3 ttl=63 time=55.988 ms
+2025-12-24T17:49:56.604762223Z 64 bytes from 51.250.51.8: seq=4 ttl=63 time=56.397 ms
+2025-12-24T17:49:57.604694280Z 64 bytes from 51.250.51.8: seq=5 ttl=63 time=56.154 ms
+2025-12-24T17:49:58.605724001Z 64 bytes from 51.250.51.8: seq=6 ttl=63 time=55.999 ms
+2025-12-24T17:49:58.605763239Z
+2025-12-24T17:49:58.605767227Z --- netology.ru ping statistics ---
+2025-12-24T17:49:58.605770363Z 7 packets transmitted, 7 packets received, 0% packet loss
+2025-12-24T17:49:58.605773269Z round-trip min/avg/max = 55.156/55.892/56.397 ms   
+
+
+
+
+5. Запустите второй раз контейнера с именем pinger:
+
+PS C:\Users\enyuhin> docker start pinger
+pinger
+
+
+
+
+6. Выведите на список всех контейнеров - запущенных и остановленных:
+
+PS C:\Users\enyuhin> docker ps -a
+CONTAINER ID   IMAGE     COMMAND                  CREATED         STATUS          
+                PORTS     NAMES
+d6d999807cb2   busybox   "ping -c 7 netology.…"   5 minutes ago   Exited (0) About a minute ago             pinger
+
+
+
+
+7. Выведите на экран логи контейнера с именем pinger:
+
+PS C:\Users\enyuhin> docker logs -f -t pinger
+2025-12-24T17:49:52.601685489Z PING netology.ru (51.250.51.8): 56 data bytes
+2025-12-24T17:49:52.601750098Z 64 bytes from 51.250.51.8: seq=0 ttl=63 time=55.156 ms
+2025-12-24T17:49:53.602184052Z 64 bytes from 51.250.51.8: seq=1 ttl=63 time=55.265 ms
+2025-12-24T17:49:54.603964996Z 64 bytes from 51.250.51.8: seq=2 ttl=63 time=56.291 ms
+2025-12-24T17:49:55.604015444Z 64 bytes from 51.250.51.8: seq=3 ttl=63 time=55.988 ms
+2025-12-24T17:49:56.604762223Z 64 bytes from 51.250.51.8: seq=4 ttl=63 time=56.397 ms
+2025-12-24T17:49:57.604694280Z 64 bytes from 51.250.51.8: seq=5 ttl=63 time=56.154 ms
+2025-12-24T17:49:58.605724001Z 64 bytes from 51.250.51.8: seq=6 ttl=63 time=55.999 ms
+2025-12-24T17:49:58.605763239Z
+2025-12-24T17:49:58.605767227Z --- netology.ru ping statistics ---
+2025-12-24T17:49:58.605770363Z 7 packets transmitted, 7 packets received, 0% packet loss
+2025-12-24T17:49:58.605773269Z round-trip min/avg/max = 55.156/55.892/56.397 ms   
+2025-12-24T17:53:52.826498848Z PING netology.ru (51.250.51.8): 56 data bytes      
+2025-12-24T17:53:52.826561132Z 64 bytes from 51.250.51.8: seq=0 ttl=63 time=55.623 ms
+2025-12-24T17:53:53.827235955Z 64 bytes from 51.250.51.8: seq=1 ttl=63 time=56.142 ms
+2025-12-24T17:53:54.827448776Z 64 bytes from 51.250.51.8: seq=2 ttl=63 time=56.043 ms
+2025-12-24T17:53:55.827077551Z 64 bytes from 51.250.51.8: seq=3 ttl=63 time=55.503 ms
+2025-12-24T17:53:56.828529647Z 64 bytes from 51.250.51.8: seq=4 ttl=63 time=55.758 ms
+2025-12-24T17:53:57.829464052Z 64 bytes from 51.250.51.8: seq=5 ttl=63 time=56.286 ms
+2025-12-24T17:53:58.828606899Z 64 bytes from 51.250.51.8: seq=6 ttl=63 time=55.287 ms
+2025-12-24T17:53:58.828643372Z
+2025-12-24T17:53:58.828650496Z --- netology.ru ping statistics ---
+2025-12-24T17:53:58.828655787Z 7 packets transmitted, 7 packets received, 0% packet loss
+2025-12-24T17:53:58.828660646Z round-trip min/avg/max = 55.287/55.806/56.286 ms   
+
+
+
+
+8. Определите по логам общее количество запусков команды ping и какое общее количество отправленых запросов:
+
+Два раза: 7 packets transmitted, 7 packets received, 0% packet loss
+Итого: 14 пакетов отправлено и 14 пакетов получено.
+
+
+
+
+9. Удалите контейнер с именем pinger:
+
+PS C:\Users\enyuhin> docker rm pinger
+pinger
+
+
+
+
+10. Удалите образ busybox:
+
+PS C:\Users\enyuhin> docker rmi busybox
+Untagged: busybox:latest
+Deleted: sha256:d80cd694d3e9467884fcb94b8ca1e20437d8a501096cdf367a5a1918a34fc2fd
